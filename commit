@@ -1,0 +1,9 @@
+DIR=$(dirname $0)
+cd $DIR
+rm *~
+git add *.md
+git add commit
+git add images/*.png
+git commit -a -m "autocommit"
+git pull -s recursive -X ours
+git push

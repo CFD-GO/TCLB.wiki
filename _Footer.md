@@ -1,0 +1,1 @@
+Some of the pages are auto-generated. Watch out for the angry mind-eating robots!
