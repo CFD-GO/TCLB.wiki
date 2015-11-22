@@ -12,7 +12,16 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 ##  Adjoint 
 
  
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#Solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#Adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#Optimize]]) 
+
+
+| Attribute | Comment | Value |
+| --- | --- | --- |
+| `Iterations=` |  | Value with unit (int) |
+##  Optimize 
+
+ 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#Solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#Adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#Optimize]]) 
 
 
 | Attribute | Comment | Value |
