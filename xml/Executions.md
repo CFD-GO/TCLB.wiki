@@ -5,6 +5,7 @@ Main solution element. It runs a prescribed number of iterations.
  
 Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
 
+
 | Attribute | Comment | Value |
 | --- | --- | --- |
 | `Iterations=` |  | anything |
@@ -12,6 +13,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 
  
 Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
