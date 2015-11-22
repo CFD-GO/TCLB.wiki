@@ -2,13 +2,16 @@
 ##  Box 
 
  
-Attributes:
+| Attribute | Comment | Value |
+| --- | --- | --- |
 ##  Pipe 
 
  
-Attributes:
+| Attribute | Comment | Value |
+| --- | --- | --- |
 ##  Wedge 
 
  
-Attributes:
-direction 
+| Attribute | Comment | Value |
+| --- | --- | --- |
+| `direction=` |  | anything |
