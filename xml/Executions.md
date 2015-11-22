@@ -8,7 +8,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
-| `Iterations=` |  | anything |
+| `Iterations=` |  | Value with unit (int) |
 ##  Adjoint 
 
  
@@ -17,4 +17,4 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
-| `Iterations=` |  | anything |
+| `Iterations=` |  | Value with unit (int) |

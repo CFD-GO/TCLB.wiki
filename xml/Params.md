@@ -5,4 +5,5 @@
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
-| `gauge=` |  | anything |
+| `Unknown=` |  | Value with unit (float) |
+| `gauge=` |  | Value with unit (float) |

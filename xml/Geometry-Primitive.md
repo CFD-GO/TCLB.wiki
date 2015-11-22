@@ -17,4 +17,4 @@
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
-| `direction=` |  | anything |
+| `direction=` |  | Select from: UpperLeft, UpperRight, BottomLeft, BottomRight |

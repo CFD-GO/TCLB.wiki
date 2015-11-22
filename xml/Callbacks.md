@@ -5,14 +5,14 @@ Export VTK data
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
-| `Iterations=` |  | anything |
-| `what=` | List of Quantities and Geometry Components to export. | anything |
-| `name=` | Name of the VTK file | anything |
+| `Iterations=` |  | Value with unit (int) |
+| `what=` | List of Quantities and Geometry Components to export. | Comma separated list of elements from: |
+| `name=` | Name of the VTK file | Unknown type |
 ##  Log 
 
  
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
-| `Iterations=` |  | anything |
-| `outname=` |  | anything |
+| `Iterations=` |  | Value with unit (int) |
+| `outname=` |  |  |
