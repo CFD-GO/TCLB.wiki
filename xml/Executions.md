@@ -27,3 +27,10 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), 
 | Attribute | Comment | Value |
 | --- | --- | --- |
 | `Iterations=` |  | Value with unit (int) |
+| `Method=` | Optimization method | Select from: MMA L-BFGS-B |
+| `Material=` | Optional constraint on "amount of material", which is the sum of Topological parameters | Select from: more, less |
+| `XAbsTolerance=` |  | Unknown type |
+| `RelTolerance=` | Relative Tolerance | Unknown type |
+| `AbsTolerance=` | Absolute Tolerance | Unknown type |
+| `StopAtValue=` | At what value of the objective to stop | Unknown type |
+| `MaxEvaluations=` | Maximal number of evalulations (optimizer iterations) | Unknown type |
