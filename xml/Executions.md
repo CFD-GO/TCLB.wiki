@@ -3,10 +3,14 @@
 
 Main solution element. It runs a prescribed number of iterations.
  
-Possible children: [[Params]] ([[&lt;Params/&gt;|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
 
+Attributes:
+Iterations 
 ##  Adjoint 
 
  
-Possible children: [[Params]] ([[&lt;Params/&gt;|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
 
+Attributes:
+Iterations 

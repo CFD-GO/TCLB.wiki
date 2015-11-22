@@ -2,10 +2,10 @@
 ##  CLBConfig 
 
  
-Possible children: [[Geometry]] ([[&lt;Geometry/&gt;|Geometry#Geometry]]), [[Executions]] ([[&lt;Solve/&gt;|Executions#Solve]], [[&lt;Adjoint/&gt;|Executions#Adjoint]]), [[Callbacks]] ([[&lt;VTK/&gt;|Callbacks#VTK]], [[&lt;Log/&gt;|Callbacks#Log]]), [[Container]] ([[&lt;CLBConfig/&gt;|Container#CLBConfig]], [[&lt;Model/&gt;|Container#Model]]), [[Params]] ([[&lt;Params/&gt;|Params#Params]]) 
+Possible children: [[Geometry]] ([[<code>&lt;Geometry/&gt;</code>|Geometry#Geometry]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#Solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#Adjoint]]), [[Callbacks]] ([[<code>&lt;VTK/&gt;</code>|Callbacks#VTK]], [[<code>&lt;Log/&gt;</code>|Callbacks#Log]]), [[Container]] ([[<code>&lt;CLBConfig/&gt;</code>|Container#CLBConfig]], [[<code>&lt;Model/&gt;</code>|Container#Model]]), [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
 
 ##  Model 
 
  
-Possible children: [[Params]] ([[&lt;Params/&gt;|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
 
