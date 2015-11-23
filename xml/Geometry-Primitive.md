@@ -1,17 +1,29 @@
 #  Geometry Primitive 
 ##  Box 
 
+```xml
+<Box .../>
+```
+
  
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
 ##  Pipe 
 
+```xml
+<Pipe .../>
+```
+
  
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
 ##  Wedge 
+
+```xml
+<Wedge .../>
+```
 
  
 
