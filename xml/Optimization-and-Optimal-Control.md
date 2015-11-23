@@ -9,9 +9,12 @@
 ##  OptimalControlSecond 
 
 Parametrises a time-dependend Setting with the value of every second iteration. Values inbetween are interpolated.
-Example:
-```xml <OptimalControlSecond what="Velocity-inlet" lower="0.0" upper="0.05"/> ```
  
+### Example
+```xml
+<OptimalControlSecond what="Velocity-inlet" lower="0.0" upper="0.05"/>
+```
+
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
@@ -22,6 +25,13 @@ Example:
 
 Makes a truncated Fourier transform of a time-dependent Setting (OptimalControl)
  
+### Example
+```xml
+<Fourier>
+  <OptimalControlSecond what="Velocity-inlet"/>
+</Fourier>
+```
+
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
