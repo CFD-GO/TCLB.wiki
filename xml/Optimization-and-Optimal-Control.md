@@ -9,7 +9,8 @@
 ##  OptimalControlSecond 
 
 Parametrises a time-dependend Setting with the value of every second iteration. Values inbetween are interpolated.
-Example: ```xml <OptimalControlSecond what="Velocity-inlet" lower="0.0" upper="0.05"/> ```
+Example:
+```xml <OptimalControlSecond what="Velocity-inlet" lower="0.0" upper="0.05"/> ```
  
 
 | Attribute | Comment | Value |
