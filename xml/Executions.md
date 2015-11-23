@@ -20,7 +20,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 ```
 
  
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#Solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#Adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#Optimize]], [[<code>&lt;Threshold/&gt;</code>|Executions#Threshold]], [[<code>&lt;ThresholdNow/&gt;</code>|Executions#ThresholdNow]], [[<code>&lt;Repeat/&gt;</code>|Executions#Repeat]], [[<code>&lt;Control/&gt;</code>|Executions#Control]], [[<code>&lt;SyntheticTurbulence/&gt;</code>|Executions#SyntheticTurbulence]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#Solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#Adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#Optimize]], [[<code>&lt;Threshold/&gt;</code>|Executions#Threshold]], [[<code>&lt;ThresholdNow/&gt;</code>|Executions#ThresholdNow]], [[<code>&lt;Repeat/&gt;</code>|Executions#Repeat]], [[<code>&lt;Control/&gt;</code>|Executions#Control]], [[<code>&lt;SyntheticTurbulence/&gt;</code>|Executions#SyntheticTurbulence]], [[<code>&lt;LoadBinary/&gt;</code>|Executions#LoadBinary]], [[<code>&lt;SaveBinary/&gt;</code>|Executions#SaveBinary]], [[<code>&lt;LoadMemoryDump/&gt;</code>|Executions#LoadMemoryDump]], [[<code>&lt;SaveMemoryDump/&gt;</code>|Executions#SaveMemoryDump]]) 
 
 
 | Attribute | Comment | Value |
@@ -33,7 +33,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), 
 ```
 
  
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#Solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#Adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#Optimize]], [[<code>&lt;Threshold/&gt;</code>|Executions#Threshold]], [[<code>&lt;ThresholdNow/&gt;</code>|Executions#ThresholdNow]], [[<code>&lt;Repeat/&gt;</code>|Executions#Repeat]], [[<code>&lt;Control/&gt;</code>|Executions#Control]], [[<code>&lt;SyntheticTurbulence/&gt;</code>|Executions#SyntheticTurbulence]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#Solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#Adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#Optimize]], [[<code>&lt;Threshold/&gt;</code>|Executions#Threshold]], [[<code>&lt;ThresholdNow/&gt;</code>|Executions#ThresholdNow]], [[<code>&lt;Repeat/&gt;</code>|Executions#Repeat]], [[<code>&lt;Control/&gt;</code>|Executions#Control]], [[<code>&lt;SyntheticTurbulence/&gt;</code>|Executions#SyntheticTurbulence]], [[<code>&lt;LoadBinary/&gt;</code>|Executions#LoadBinary]], [[<code>&lt;SaveBinary/&gt;</code>|Executions#SaveBinary]], [[<code>&lt;LoadMemoryDump/&gt;</code>|Executions#LoadMemoryDump]], [[<code>&lt;SaveMemoryDump/&gt;</code>|Executions#SaveMemoryDump]]) 
 
 
 | Attribute | Comment | Value |
@@ -133,3 +133,65 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 | `MinWaveLength=` | Minimal space wave-length | Value with unit (float) |
 | `MaxWaveLength=` | Maximal space wave-length | Value with unit (float) |
 | `TimeWaveLength=` | Time wave-length of the syntetic turbulence (can be also `TimeWaveNumber` or `TimeWaveFrequency`) | Value with unit (float) |
+##  LoadBinary 
+
+```xml
+<LoadBinary .../>
+```
+
+Load a Field from a binary file (low level) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+
+
+| Attribute | Comment | Value |
+| --- | --- | --- |
+| `Iterations=` |  | Value with unit (int) |
+| `file=` | path to a binary file (without the suffix) | Unknown type |
+| `comp=` | Field to load from the binary file | Select from: Fields |
+##  SaveBinary 
+
+```xml
+<SaveBinary .../>
+```
+
+Save a Field to a binary file (low level) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+
+
+| Attribute | Comment | Value |
+| --- | --- | --- |
+| `Iterations=` |  | Value with unit (int) |
+| `file=` | the name of the binary file | Unknown type |
+| `filename=` | full path to the binary file | Unknown type |
+| `comp=` | Field to save to the binary file | Select from: Fields |
+##  LoadMemoryDump 
+
+```xml
+<LoadMemoryDump .../>
+```
+
+Load all fields from a dump created by Save element 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+
+
+| Attribute | Comment | Value |
+| --- | --- | --- |
+| `Iterations=` |  | Value with unit (int) |
+| `file=` | path to a binary file (without the suffix) | Unknown type |
+##  SaveMemoryDump 
+
+```xml
+<SaveMemoryDump .../>
+```
+
+Save all fields, to be loaded later on with LoadMemoryDump
+Warning: Save and Load Memory Dump have to be used on the *same number of cores*, same model and same precision.
+ 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+
+
+| Attribute | Comment | Value |
+| --- | --- | --- |
+| `Iterations=` |  | Value with unit (int) |
+| `file=` | the name of the binary file | Unknown type |
+| `filename=` | full path to the binary file | Unknown type |
