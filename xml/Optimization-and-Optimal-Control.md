@@ -37,4 +37,6 @@ Makes a truncated Fourier transform of a time-dependent Setting (OptimalControl)
 
 | Attribute | Comment | Value |
 | --- | --- | --- |
-| `what=` | Select a time-dependent setting to optimize | Select from: SettingInZone |
+| `modes=` | Number of Fourier modes to use for the parametrization | Select from: int |
+| `lower=` | Lower limit on the Fourier coefficients | Value with unit (float) |
+| `upper=` | Upper limit on the Fourier coefficients | Value with unit (float) |
