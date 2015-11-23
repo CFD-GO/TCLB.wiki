@@ -7,7 +7,7 @@
 
 Main solution element. It runs a prescribed number of iterations.
  
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]) 
 
 
 | Attribute | Comment | Value |
@@ -20,7 +20,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 ```
 
  
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#Solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#Adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#Optimize]], [[<code>&lt;Threshold/&gt;</code>|Executions#Threshold]], [[<code>&lt;ThresholdNow/&gt;</code>|Executions#ThresholdNow]], [[<code>&lt;Repeat/&gt;</code>|Executions#Repeat]], [[<code>&lt;LoadBinary/&gt;</code>|Executions#LoadBinary]], [[<code>&lt;SaveBinary/&gt;</code>|Executions#SaveBinary]], [[<code>&lt;LoadMemoryDump/&gt;</code>|Executions#LoadMemoryDump]], [[<code>&lt;SaveMemoryDump/&gt;</code>|Executions#SaveMemoryDump]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#optimize]], [[<code>&lt;Threshold/&gt;</code>|Executions#threshold]], [[<code>&lt;ThresholdNow/&gt;</code>|Executions#thresholdnow]], [[<code>&lt;Repeat/&gt;</code>|Executions#repeat]], [[<code>&lt;LoadBinary/&gt;</code>|Executions#loadbinary]], [[<code>&lt;SaveBinary/&gt;</code>|Executions#savebinary]], [[<code>&lt;LoadMemoryDump/&gt;</code>|Executions#loadmemorydump]], [[<code>&lt;SaveMemoryDump/&gt;</code>|Executions#savememorydump]]) 
 
 
 | Attribute | Comment | Value |
@@ -33,7 +33,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), 
 ```
 
  
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#Solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#Adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#Optimize]], [[<code>&lt;Threshold/&gt;</code>|Executions#Threshold]], [[<code>&lt;ThresholdNow/&gt;</code>|Executions#ThresholdNow]], [[<code>&lt;Repeat/&gt;</code>|Executions#Repeat]], [[<code>&lt;LoadBinary/&gt;</code>|Executions#LoadBinary]], [[<code>&lt;SaveBinary/&gt;</code>|Executions#SaveBinary]], [[<code>&lt;LoadMemoryDump/&gt;</code>|Executions#LoadMemoryDump]], [[<code>&lt;SaveMemoryDump/&gt;</code>|Executions#SaveMemoryDump]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]), [[Executions]] ([[<code>&lt;Solve/&gt;</code>|Executions#solve]], [[<code>&lt;Adjoint/&gt;</code>|Executions#adjoint]], [[<code>&lt;Optimize/&gt;</code>|Executions#optimize]], [[<code>&lt;Threshold/&gt;</code>|Executions#threshold]], [[<code>&lt;ThresholdNow/&gt;</code>|Executions#thresholdnow]], [[<code>&lt;Repeat/&gt;</code>|Executions#repeat]], [[<code>&lt;LoadBinary/&gt;</code>|Executions#loadbinary]], [[<code>&lt;SaveBinary/&gt;</code>|Executions#savebinary]], [[<code>&lt;LoadMemoryDump/&gt;</code>|Executions#loadmemorydump]], [[<code>&lt;SaveMemoryDump/&gt;</code>|Executions#savememorydump]]) 
 
 
 | Attribute | Comment | Value |
@@ -54,7 +54,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]), 
 
 Goes with a threshold from 0 to 1. Then for a specific threshold sets all the parameter below the threshold to 0 and above the threshold to 1. Then runs the calculation for the binary (0-1) parameter set.
  
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]) 
 
 
 | Attribute | Comment | Value |
@@ -69,7 +69,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 
 For a specific threshold sets all the parameter below the threshold to 0 and above the threshold to 1. Then runs the calculation for the binary (0-1) parameter set.
  
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]) 
 
 
 | Attribute | Comment | Value |
@@ -87,7 +87,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 ```
 
 A loop element 
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]) 
 
 
 | Attribute | Comment | Value |
@@ -101,7 +101,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 ```
 
 Load a Field from a binary file (low level) 
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]) 
 
 
 | Attribute | Comment | Value |
@@ -116,7 +116,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 ```
 
 Save a Field to a binary file (low level) 
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]) 
 
 
 | Attribute | Comment | Value |
@@ -132,7 +132,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 ```
 
 Load all fields from a dump created by Save element 
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]) 
 
 
 | Attribute | Comment | Value |
@@ -148,7 +148,7 @@ Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]])
 Save all fields, to be loaded later on with LoadMemoryDump
 Warning: Save and Load Memory Dump have to be used on the *same number of cores*, same model and same precision.
  
-Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#Params]]) 
+Possible children: [[Params]] ([[<code>&lt;Params/&gt;</code>|Params#params]]) 
 
 
 | Attribute | Comment | Value |
