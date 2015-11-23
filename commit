@@ -1,7 +1,7 @@
 DIR=$(dirname $0)
 cd $DIR
 rm *~
-git add *.md
+git add $(find -name "*.md")
 git add commit
 git add images/*.png
 git commit -a -m "autocommit"
