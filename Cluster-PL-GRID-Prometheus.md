@@ -14,7 +14,7 @@ module load tools/openmpi
 ```
 ### Installing prerequisits
 ```bash
-tools/install.sh rder
+tools/install.sh rdep
 ```
 ### Compilation
 ```bash
@@ -30,6 +30,7 @@ srun -p plgrid --cpus-per-task=16 -A [grant] make -j 16 d2q9
 
 ## Running cases
 ### Script
+This is a `run.sh` script:
 ```bash
 #!/bin/bash
 if [ -z "$1" ] || [ -z "$2" ]
@@ -72,7 +73,7 @@ fi
 NAME=CLB:$CASE
 NCPU=$GPUS
 
-SOLVER=CLB/$MODEL/main
+SOLVER=~/TCLB/CLB/$MODEL/main
 
 if [ ! -f "$SOLVER" ]
 then
@@ -104,4 +105,9 @@ echo "###### --------------- #######"
 echo ""
      mpirun $SOLVER $CASE
 EOF
+```
+It can be used to run cases on SLURM with:
+```bash
+./run.sh d2q9 example/karman.xml    # run karman.xml with the d2q9 model on 1 GPU
+./run.sh d2q9 example/karman.xml 4  # run karman.xml with the d2q9 model on 4 GPUs (2 nodes with 2 gpus each)
 ```
