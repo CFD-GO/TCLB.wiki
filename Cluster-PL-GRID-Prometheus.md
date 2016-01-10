@@ -1,5 +1,7 @@
 ## Introduction
-Prometheus cluster uses SLURM
+Prometheus cluster uses SLURM queue. So, to see queue you use `squeue`, to run jobs you run `sbatch` and to run interactive you use `srun`. Details are here: [https://kdm.cyfronet.pl/portal/Prometheus:Podstawy]
+
+To ease the work with TCLB on Prometheus, a repository of cluster-specific tools was created at [https://github.com/llaniewski/TCLB-PL-GRID]. If you clone it to `p` directory, you can use it to compile and run TCLB.
 ## Installation
 ### Getting the source
 ```bash
@@ -16,6 +18,7 @@ module load tools/openmpi
 ### Installing prerequisits
 ```bash
 tools/install.sh rdep
+p/config # this will setup the grant name
 ```
 ### Compilation
 ```bash
@@ -23,7 +26,7 @@ make configure
 ./configure
 make d2q9
 ```
-Compilation can be also done in parallel on nodes with:
+Compilation can be also done in parallel (recommended) on nodes with:
 ```bash
 p/make d2q9
 ```
