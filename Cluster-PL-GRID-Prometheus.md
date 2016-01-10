@@ -30,7 +30,7 @@ srun -p plgrid --cpus-per-task=16 -A [grant] make -j 16 d2q9
 
 ## Running cases
 ### Script
-This is a `run.sh` script:
+This is a `run.sh` script allowing for easy running of XML cases on the cluster:
 ```bash
 #!/bin/bash
 if [ -z "$1" ] || [ -z "$2" ]
@@ -106,7 +106,7 @@ echo ""
      mpirun $SOLVER $CASE
 EOF
 ```
-It can be used to run cases on SLURM with:
+It can be used to run cases with:
 ```bash
 ./run.sh d2q9 example/karman.xml    # run karman.xml with the d2q9 model on 1 GPU
 ./run.sh d2q9 example/karman.xml 4  # run karman.xml with the d2q9 model on 4 GPUs (2 nodes with 2 gpus each)
