@@ -1,7 +1,7 @@
 ## Introduction
-Prometheus cluster uses SLURM queue. So, to see queue you use `squeue`, to run jobs you run `sbatch` and to run interactive you use `srun`. Details are here: [https://kdm.cyfronet.pl/portal/Prometheus:Podstawy]
+Prometheus cluster uses SLURM queue. So, to see queue you use `squeue`, to run jobs you run `sbatch` and to run interactive you use `srun`. Details on using Prometheus are [here](https://kdm.cyfronet.pl/portal/Prometheus:Podstawy).
 
-To ease the work with TCLB on Prometheus, a repository of cluster-specific tools was created at [https://github.com/llaniewski/TCLB-PL-GRID]. If you clone it to `p` directory, you can use it to compile and run TCLB.
+To ease the work with TCLB on Prometheus, a repository of cluster-specific tools was created at [llaniewski/TCLB-PL-GRID](https://github.com/llaniewski/TCLB-PL-GRID). If you clone it to `p` subdirectory, you can use it to compile and run TCLB with the below instructions.
 ## Installation
 ### Getting the source
 ```bash
