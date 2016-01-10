@@ -34,5 +34,5 @@ The PL-Grid tools repository provides a convenient way to run your cases in the 
 ```bash
 p/run d2q9 example/karman.xml    # run karman.xml with the d2q9 model
 p/run d2q9 example/karman.xml 4  # run on 4 GPUs (2 nodes with 2 gpus each)
-~/TCLB/p/run karman.xml          # run karman.xml from another directory
+~/TCLB/p/run d2q9 karman.xml          # run karman.xml from another directory
 ```
