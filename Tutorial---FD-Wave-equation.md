@@ -30,4 +30,41 @@ Finnaly: we will get rid of all units by assuming `dx` and `dt` equal to 1
 Every model in TCLB is defined by a subdirectory of `src`. Let us now create a new one:
 ```bash
 mkdir src/wave
+touch src/wave/conf.mk
 ```
+The `conf.mk` file stores some additional settings for a model, but it also tells TCLB that this directory is in fact a model.
+
+Now we have to add two main files defining everything: `Dynamics.R` - defining all the setup of the model, and `Dynamics.c` - defining what will be happening in a node.
+
+We want to have two [[Fields]]: `u` and `v`. So we define them in `Dynamics.R`:
+```R
+AddField(name="u")
+AddField(name="v")
+```
+
+Then we need the main dynamics of a node. First let us create a model that doesn't do anything:
+```c
+CudaDeviceFunction float2 Color() {
+  float2 ret;
+  ret.x = 0;
+  ret.y = 1;
+  return ret;
+}
+
+CudaDeviceFunction void Init() { }
+
+CudaDeviceFunction void Run() { }
+```
+
+The `CudaDeviceFunction` prefix is needed for all functions in `Dynamics.c` for technical reasons. As you can see we needed to fill only the `Color` function, as it is the only one which returns a value. For now, the model doesn't make sense. Let us first understand what these function do:
+
+Function | Description
+--- | ---
+`Init` | This function is called in all the nodes at the beginning of the simulation. All the initialization have to happen here
+`Run` | This function will be called in every node in every iteration - it is the main dynamic of a node
+`Color` | This function is useful only for the version of CLB with enabled graphics. It calculates the level `x` on which the color of a pixel will be based. In most cases this will be temperature or velocity.
+
+## First constant dynamics
+
+
+
