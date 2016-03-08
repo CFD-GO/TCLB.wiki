@@ -159,7 +159,7 @@ CudaDeviceFunction void Run() {
 ```
 You can see that we assumed `dx` and `dt` equal to 1 (it will be more clear why, later on).
 
-And now ... *it won't compile*. Why? The error is a bit obscure, lake with many C++ Templates errors, but the reason is simple. We didn't tell the code that we want to access `u` in our neighbors. This is crucial, because the code have to know exactly were things are accessed, to prepare the right communication buffers etc. You can imagine that the neighboring node is on a different GPU on a different computer. Then we need this computer to know that it will have to send this data to us. On the other hand we want to send as small packets of information as possible, that why the code have to be *conservative* wrt. to the possible access patterns. We define this information in `Dynamics.R`:
+And now ... **it won't compile**. Why? The error is a bit obscure, like with many C++ Templates errors, but the reason is simple. We didn't tell the code that we want to access `u` in our neighbors. This is crucial, because the code have to know exactly were things are accessed, to prepare the right communication buffers. You can imagine that the neighboring node is on a different GPU on a different computer. Then we need this computer to know that it will have to send this data to us. On the other hand we want to send as small packets of information as possible, that why the code have to be *conservative* wrt. to the possible access patterns. We define this information in `Dynamics.R`:
 ```R
 AddField(name="u", dx=c(-1,1), dy=c(-1,1))
 ```
@@ -189,3 +189,66 @@ CudaDeviceFunction void Run() {
 **Remember:** you have to modify the `v` field access pattern, and add a `Viscosity` setting in `Dynamics.R`.
 
 Now you can play a bit with the settings to see some nice waves propagating. It can be seen now more clearly that **the domain in TCLB is always periodic**. That is simply because it is the most general case. If you want to make your domain non-periodic - you add boundary conditions - otherwise, whatever leaves on one side - gets back on the other.
+
+## Node types
+
+Now we can add [node types](https://github.com/CFD-GO/TCLB/wiki/Geometry) that will change the behavior of some, selected nodes. For instance, let us have a Dirichlet boundary condition. We want the nodes that are on the boundary to set `u` and `v` to a fixed value. Let's call such nodes `Dirichlet`. We define a new node type (yes, you guessed: in `Dynamics.R`):
+```R
+AddNodeType(name="Dirichlet", group="BOUNRADY")
+```
+You can notice that node types have 'groups' (note: these groups, customary are with all caps). A node can have only one type ... from each group. You can imagine it like this: in each node we want to be able to set *separately* a boundary condition, choose a discretization model and add a heat source. But you cannot set *two* boundary conditions in the same node.
+
+Now, when we have this node type, we can use it to change the dynamics:
+```c
+CudaDeviceFunction void Run() {
+  real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0)
+  real_t lap_v = v(-1,0) + v(1,0) + v(0,-1) + v(0,1) - 4*v(0,0)
+  real_t a = Speed * Speed * lap_u + Viscosity * lap_v;
+  v = v + a;
+  u = u + v;
+  if (NodeType == NODE_Dirichlet) {
+    u = Value;
+    v = 0;
+  }
+}
+```
+You can notice that we re-used the same zonal setting `Value` in this boundary condition. You can also notice, that the main calculation is still executed in the Dirichlet nodes. You can test it and see which version runs faster. Such additional computation can sometimes have a favorable impact on the performance on GPU, because of thing called [branching](http://stackoverflow.com/questions/17223640/is-branch-divergence-really-so-bad).
+
+Now, we can set some Dirichlet elements in the case file:
+```xml
+<?xml version="1.0"?>
+<CLBConfig output="output/">
+        <Geometry nx="128" ny="128">
+                <Dirichlet name="border">
+                        <Box nx="1"/>
+                        <Box dx="-1"/>
+                        <Box ny="1"/>
+                        <Box dy="-1"/>
+                </Dirichlet>
+                <None name="box">
+                        <Box dx="60" nx="20" dy="20" ny="30"/>
+                </None>
+	</Geometry>
+	<Model>
+                <Params Value="-1"/>
+                <Params Value-box="1"/>
+                <Params Value-border="-1"/>
+                <Params Speed="0.001"/>
+                <Params Viscosity="0.001"/>
+	</Model>
+	<VTK Iterations="10"/>
+	<Solve Iterations="1000"/>
+</CLBConfig>
+```
+
+We can notice the difference immediately. The waves are bouncing from the walls now.
+
+To understand the geometry definition, you have to imagine that [`box`](Geometry-Primitive#box) element by default spans the whole available space. Then by imposing `dx`, `nx` and `fx` attributes you cut it smaller. `dx` sets where the box starts, `nx` sets how *long* is the box in the x direction, and `fx` sets where it ends. Additionally, if you set a negative value it means a value *from the end*. The same applies of course to `y` and `z`. For example:
+--- | ---
+`<Box nx="1"/>` | Left border of the domain
+`<Box dx="-1"/>` | Right border of the domain
+`<Box dx="10"/>` | Everything starting from the 11th element (in x direction)
+`<Box dx="-10"/>` | 10 last layers in the x direction
+`<Box nx="10" ny="10"/>` | Square 10x10 in the left bottom corner
+--- | ---
+
