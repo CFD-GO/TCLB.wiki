@@ -150,11 +150,11 @@ You will see that the results now are much more interesting. Ok. I'm joking, the
 
 Now we want to introduce the discretisation of our wave equation in to the mix:
 ```c
-CudaDeviceFunction void Init() {
+CudaDeviceFunction void Run() {
   real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0)
   real_t a = Speed * Speed * lap_u;
   v = v + a;
-  u = u + v
+  u = u + v;
 }
 ```
 You can see that we assumed `dx` and `dt` equal to 1 (it will be more clear why, later on).
@@ -171,7 +171,21 @@ Which means the same thing (`stencil3d` would mean also -1 to 1 in `z` direction
 
 Now, the code compiles. We can add another
 ```xml
-<Params Speed=0.01 />
+<Params Speed="0.01" />
 ```
 to our case file, run and see how the wave propagates.
 
+## Make it nicer:
+We see that the result isn't very beautiful. It is partly because of our discretization, partly because the [Fourier transform of a rectangle](https://en.wikipedia.org/wiki/Sinc_function) isn't very nice. Let us introduce viscosity/drag to the system:
+```c
+CudaDeviceFunction void Run() {
+  real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0)
+  real_t lap_v = v(-1,0) + v(1,0) + v(0,-1) + v(0,1) - 4*v(0,0)
+  real_t a = Speed * Speed * lap_u + Viscosity * lap_v;
+  v = v + a;
+  u = u + v;
+}
+```
+**Remember:** you have to modify the `v` field access pattern, and add a `Viscosity` setting in `Dynamics.R`.
+
+Now you can play a bit with the settings to see some nice waves propagating. It can be seen now more clearly that **the domain in TCLB is always periodic**. That is simply because it is the most general case. If you want to make your domain non-periodic - you add boundary conditions - otherwise, whatever leaves on one side - gets back on the other.
