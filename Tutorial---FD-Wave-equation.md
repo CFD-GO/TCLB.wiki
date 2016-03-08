@@ -15,7 +15,7 @@ Now let us discretise the [Laplace operator](https://en.wikipedia.org/wiki/Lapla
 
 Finnaly we will use, what is called [Semi-implicit Euler rule](https://en.wikipedia.org/wiki/Semi-implicit_Euler_method) to integrate this equation in time. This will give us:
 
-![v(n+1)=v(n)+dt c^2 Delta u, u(n+1)=u(n)+dt v(n+1)](https://latex.codecogs.com/gif.latex?%5Cbegin%7Bcases%7Dv%5E%7Bn&plus;1%7D_%7Bi%2Cj%7D%20%26%3D%20v%5En_%7Bi%2Cj%7D%20&plus;%20%5Ctext%7Bdt%7D%5Ccdot%20c%5E2%20%5CDelta%20u%5C%5Cu%5E%7Bn&plus;1%7D_%7Bi%2Cj%7D%20%26%3D%20u%5En_%7Bi%2Cj%7D%20&plus;%20%5Ctext%7Bdt%7D%5Ccdot%20v%5E%7Bn&plus;1%7D_%7Bi%2Cj%7D%5Cend%7Bcases%7D)
+![v(n+1)=v(n)+dt c^2 Delta u(n), u(n+1)=u(n)+dt v(n+1)](https://latex.codecogs.com/gif.latex?%5Cbegin%7Bcases%7Dv%5E%7Bn&plus;1%7D_%7Bi%2Cj%7D%20%26%3D%20v%5En_%7Bi%2Cj%7D%20&plus;%20%5Ctext%7Bdt%7D%5Ccdot%20c%5E2%20%5CDelta%20u%5En%5C%5Cu%5E%7Bn&plus;1%7D_%7Bi%2Cj%7D%20%26%3D%20u%5En_%7Bi%2Cj%7D%20&plus;%20%5Ctext%7Bdt%7D%5Ccdot%20v%5E%7Bn&plus;1%7D_%7Bi%2Cj%7D%5Cend%7Bcases%7D)
 
 The semi-implicit-ness can be seen in the index of `v` in the second line
 
