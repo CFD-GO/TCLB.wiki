@@ -149,8 +149,8 @@ Now we want to introduce the discretisation of our wave equation in to the mix:
 CudaDeviceFunction void Run() {
   real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0);
   real_t a = Speed * Speed * lap_u;
-  v = v + a;
-  u = u + v;
+  v = v(0,0) + a;
+  u = u(0,0) + v;
 }
 ```
 You can see that we assumed `dx` and `dt` equal to 1 (it will be more clear why, later on).
@@ -178,8 +178,8 @@ CudaDeviceFunction void Run() {
   real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0);
   real_t lap_v = v(-1,0) + v(1,0) + v(0,-1) + v(0,1) - 4*v(0,0);
   real_t a = Speed * Speed * lap_u + Viscosity * lap_v;
-  v = v + a;
-  u = u + v;
+  v = v(0,0) + a;
+  u = u(0,0) + v;
 }
 ```
 **Remember:** you have to modify the `v` field access pattern, and add a `Viscosity` setting in `Dynamics.R`.
@@ -200,8 +200,8 @@ CudaDeviceFunction void Run() {
   real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0)
   real_t lap_v = v(-1,0) + v(1,0) + v(0,-1) + v(0,1) - 4*v(0,0)
   real_t a = Speed * Speed * lap_u + Viscosity * lap_v;
-  v = v + a;
-  u = u + v;
+  v = v(0,0) + a;
+  u = u(0,0) + v;
   if (NodeType == NODE_Dirichlet) {
     u = Value;
     v = 0;
