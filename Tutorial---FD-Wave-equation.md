@@ -147,7 +147,7 @@ You will see that the results now are much more interesting. Ok. I'm joking, the
 Now we want to introduce the discretisation of our wave equation in to the mix:
 ```c
 CudaDeviceFunction void Run() {
-  real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0)
+  real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0);
   real_t a = Speed * Speed * lap_u;
   v = v + a;
   u = u + v;
@@ -175,8 +175,8 @@ to our case file, run and see how the wave propagates.
 We see that the result isn't very beautiful. It is partly because of our discretization, partly because the [Fourier transform of a rectangle](https://en.wikipedia.org/wiki/Sinc_function) isn't very nice. Let us introduce viscosity/drag to the system:
 ```c
 CudaDeviceFunction void Run() {
-  real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0)
-  real_t lap_v = v(-1,0) + v(1,0) + v(0,-1) + v(0,1) - 4*v(0,0)
+  real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0);
+  real_t lap_v = v(-1,0) + v(1,0) + v(0,-1) + v(0,1) - 4*v(0,0);
   real_t a = Speed * Speed * lap_u + Viscosity * lap_v;
   v = v + a;
   u = u + v;
