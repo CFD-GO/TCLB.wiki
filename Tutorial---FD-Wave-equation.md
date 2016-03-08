@@ -89,8 +89,61 @@ AddQuantity(name="U")
 ```
 Now we have to add the calculation:
 ```c
-CudaDeviceFunction real_t get() {
+CudaDeviceFunction real_t getU() {
   return u(0,0);
 }
 ```
 
+## Running a case
+Now we can run a case (let's call it `example.xml`):
+```xml
+<?xml version="1.0"?>
+<CLBConfig output="output/">
+        <Geometry nx="128" ny="128">
+	</Geometry>
+	<Model>
+	</Model>
+	<VTK Iterations="10"/>
+	<Solve Iterations="1000"/>
+</CLBConfig>
+```
+This case will create a mesh of 128x128 nodes, initialize it and run 1000 iterations. It will also save VTK output every 10 iterations.
+
+The results are not so impressive now, because basically, not only nothing is happening in a node, but also it is initialized with 0.
+
+## [[Settings]]
+Let us introduce two [settings](Settings) to our model:
+```R
+AddSetting(name="Speed")
+AddSetting(name="Value", zonal=TRUE)
+```
+Where `Speed` will be our parameter `k` in the wave equation, and `Value` will be the initial value of `u`. [[Settings]] which we want to be changing in the domain, are called "zonal". Settings are provided to us as variables in Dynamics.c:
+```c
+CudaDeviceFunction void Init() {
+  u = Value;
+  v = 0;
+}
+```
+Now we can name a region in our domain, and initialize it with a different value:
+
+```xml
+<?xml version="1.0"?>
+<CLBConfig output="output/">
+        <Geometry nx="128" ny="128">
+                <None name="box">
+                        <Box dx="60" nx="20" dy="20" ny="30"/>
+                </None>
+	</Geometry>
+	<Model>
+                <Params Value="-1"/>
+                <Params Value-box="1"/>
+	</Model>
+	<VTK Iterations="10"/>
+	<Solve Iterations="1000"/>
+</CLBConfig>
+```
+This will mark a box 20x30 starting from the point (60,20) as a zone called 'box'. Then in the [[<code>&lt;Model/&gt;</code>|Container#model]] we first set `Value` in all zones to `-1`, then set it to `1` in 'box'.
+
+You will see that the results now are much more interesting. Ok. I'm joking, they are sill constant - but at least not 0.
+
+## Introducing FD
