@@ -64,7 +64,33 @@ Function | Description
 `Run` | This function will be called in every node in every iteration - it is the main dynamic of a node
 `Color` | This function is useful only for the version of CLB with enabled graphics. It calculates the level `x` on which the color of a pixel will be based. In most cases this will be temperature or velocity.
 
-## First constant dynamics
+## First dynamics
 
+First, we want to initialize our fields:
+```c
+CudaDeviceFunction void Init() {
+  u = 0;
+  v = 0;
+}
+```
 
+Then let us start with a model that just preserves both fields without changing them. In TCLB we access fields with a notation `u(dx,dy)`, where `dx` and `dy` is the position from which to take the field, relative to the current node:
+```c
+CudaDeviceFunction void Run() {
+  u = u(0,0);
+  v = v(0,0);
+}
+```
+
+## Adding [[Quantities]]
+Finally we want to access the resulting data. In TCLB, the data that will be exported to VTK, TXT or other format, are called [[Quantities]]. Let us add a quantity `U` to `Dynamics.R`:
+```R
+AddQuantity(name="U")
+```
+Now we have to add the calculation:
+```c
+CudaDeviceFunction real_t get() {
+  return u(0,0);
+}
+```
 
