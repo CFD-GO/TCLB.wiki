@@ -2,14 +2,12 @@ This tutorial will try to teach you how to make and use a new model in TCLB. Fir
 
 ## Finite Difference Wave equation
 We want to discretize the [Wave Equation](https://en.wikipedia.org/wiki/Wave_equation):
-```latex
-u'' = k^2\Delta u
-```
+
+![u'' = c^2\Delta u](https://latex.codecogs.com/gif.latex?u''=c^2\\Delta&space;u)
+
 For this purpose we will use Finite Difference method. First we change the equation into two first order (in time) equations:
-```latex
-v' = k^2\Delta u
-v' = u
-```
+
+![v' = c^2\Delta u, u'=v](https://latex.codecogs.com/gif.latex?\\begin\{cases\}v'&=c^2\\Delta&space;u\\\\u'&=v\\end\{cases\})
 
 Now let us discretise the [Laplace operator](https://en.wikipedia.org/wiki/Laplace_operator) with simple finite difference (in 2D):
 ```latex
