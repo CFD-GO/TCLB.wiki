@@ -190,7 +190,7 @@ Now you can play a bit with the settings to see some nice waves propagating. It 
 
 Now we can add [node types](https://github.com/CFD-GO/TCLB/wiki/Geometry) that will change the behavior of some, selected nodes. For instance, let us have a Dirichlet boundary condition. We want the nodes that are on the boundary to set `u` and `v` to a fixed value. Let's call such nodes `Dirichlet`. We define a new node type (yes, you guessed: in `Dynamics.R`):
 ```R
-AddNodeType(name="Dirichlet", group="BOUNRADY")
+AddNodeType(name="Dirichlet", group="BOUNDARY")
 ```
 You can notice that node types have 'groups' (note: these groups, customary are with all caps). A node can have only one type ... from each group. You can imagine it like this: in each node we want to be able to set *separately* a boundary condition, choose a discretization model and add a heat source. But you cannot set *two* boundary conditions in the same node.
 
