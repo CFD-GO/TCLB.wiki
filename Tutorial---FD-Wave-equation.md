@@ -147,3 +147,31 @@ This will mark a box 20x30 starting from the point (60,20) as a zone called 'box
 You will see that the results now are much more interesting. Ok. I'm joking, they are sill constant - but at least not 0.
 
 ## Introducing FD
+
+Now we want to introduce the discretisation of our wave equation in to the mix:
+```c
+CudaDeviceFunction void Init() {
+  real_t lap_u = u(-1,0) + u(1,0) + u(0,-1) + u(0,1) - 4*u(0,0)
+  real_t a = Speed * Speed * lap_u;
+  v = v + a;
+  u = u + v
+}
+```
+You can see that we assumed `dx` and `dt` equal to 1 (it will be more clear why, later on).
+
+And now ... *it won't compile*. Why? The error is a bit obscure, lake with many C++ Templates errors, but the reason is simple. We didn't tell the code that we want to access `u` in our neighbors. This is crucial, because the code have to know exactly were things are accessed, to prepare the right communication buffers etc. You can imagine that the neighboring node is on a different GPU on a different computer. Then we need this computer to know that it will have to send this data to us. On the other hand we want to send as small packets of information as possible, that why the code have to be *conservative* wrt. to the possible access patterns. We define this information in `Dynamics.R`:
+```R
+AddField(name="u", dx=c(-1,1), dy=c(-1,1))
+```
+If you don't know [R](https://www.google.pl/?#q=r) then you need to know that `c(...)` means a vector/table of numbers. The above line means that the field `u` can be accessed for `dx` from -1 to 1 and `dy` from -1 to 1. Making it simple: we can access it from all of our 8 neighbors and ourselves. The other way (a shortcut) to express it would be:
+```R
+AddField(name="u", stencil2d=1)
+```
+Which means the same thing (`stencil3d` would mean also -1 to 1 in `z` direction)
+
+Now, the code compiles. We can add another
+```xml
+<Params Speed=0.01 />
+```
+to our case file, run and see how the wave propagates.
+
