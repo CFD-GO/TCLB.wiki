@@ -253,4 +253,19 @@ Element | Region
 `<Box dx="-10"/>` | 10 last layers in the x direction
 `<Box nx="10" ny="10"/>` | Square 10x10 in the left bottom corner
 
-
+In this case, we had a simple situation, as we have only one group of node types (and only one type), but normally we would have to distinguish between them. It would be done with:
+```c
+if ((NodeType & NODE_BOUNDARY) == NODE_Dirichlet) {
+ ...
+}
+```
+or
+```c
+switch (NodeType & NODE_BOUNDARY) {
+case NODE_Dirichlet:
+ ...
+ break;
+case ...:
+ ...
+}
+```
