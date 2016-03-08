@@ -244,11 +244,13 @@ Now, we can set some Dirichlet elements in the case file:
 We can notice the difference immediately. The waves are bouncing from the walls now.
 
 To understand the geometry definition, you have to imagine that [`box`](Geometry-Primitive#box) element by default spans the whole available space. Then by imposing `dx`, `nx` and `fx` attributes you cut it smaller. `dx` sets where the box starts, `nx` sets how *long* is the box in the x direction, and `fx` sets where it ends. Additionally, if you set a negative value it means a value *from the end*. The same applies of course to `y` and `z`. For example:
+
+Element | Region
 --- | ---
 `<Box nx="1"/>` | Left border of the domain
 `<Box dx="-1"/>` | Right border of the domain
 `<Box dx="10"/>` | Everything starting from the 11th element (in x direction)
 `<Box dx="-10"/>` | 10 last layers in the x direction
 `<Box nx="10" ny="10"/>` | Square 10x10 in the left bottom corner
---- | ---
+
 
