@@ -3,22 +3,20 @@ This tutorial will try to teach you how to make and use a new model in TCLB. Fir
 ## Finite Difference Wave equation
 We want to discretize the [Wave Equation](https://en.wikipedia.org/wiki/Wave_equation):
 
-![u'' = c^2\Delta u](https://latex.codecogs.com/gif.latex?u''=c^2\\Delta&space;u)
+![u'' = c^2\Delta u](https://latex.codecogs.com/gif.latex?\\ddot&space;u=c^2\\Delta&space;u)
 
 For this purpose we will use Finite Difference method. First we change the equation into two first order (in time) equations:
 
-![v' = c^2\Delta u, u'=v](https://latex.codecogs.com/gif.latex?\\begin\{cases\}v'&=c^2\\Delta&space;u\\\\u'&=v\\end\{cases\})
+![v' = c^2\Delta u, u'=v](https://latex.codecogs.com/gif.latex?\\begin\{cases\}\\dot&space;v&=c^2\\Delta&space;u\\\\\\dot&space;u&=v\\end\{cases\})
 
 Now let us discretise the [Laplace operator](https://en.wikipedia.org/wiki/Laplace_operator) with simple finite difference (in 2D):
-```latex
-\Delta u \simeq \frac{u_{i-1,j}+u_{i+1,j}+u_{i,j-1}+u_{i,j+1}-4 u_{i,j}}{dx^2}
-```
+
+![Delta u = (u(i-1)+u(i+1)-2u(i))/(dx^2)](https://latex.codecogs.com/gif.latex?%5CDelta%20u%20%5Csimeq%20%5Cfrac%7Bu_%7Bi-1%2Cj%7D&plus;u_%7Bi&plus;1%2Cj%7D&plus;u_%7Bi%2Cj-1%7D&plus;u_%7Bi%2Cj&plus;1%7D-4%20u_%7Bi%2Cj%7D%7D%7Bdx%5E2%7D)
 
 Finnaly we will use, what is called [Semi-implicit Euler rule](https://en.wikipedia.org/wiki/Semi-implicit_Euler_method) to integrate this equation in time. This will give us:
-```latex
-v^{n+1}_{i,j} = v^n_{i,j} + dt * k^2 \Delta u
-u^{n+1}_{i,j} = u^n_{i,j} + dt * v^{n+1}_{i,j}
-```
+
+![v(n+1)=v(n)+dt c^2 Delta u, u(n+1)=u(n)+dt v(n+1)](https://latex.codecogs.com/gif.latex?%5Cbegin%7Bcases%7Dv%5E%7Bn&plus;1%7D_%7Bi%2Cj%7D%20%26%3D%20v%5En_%7Bi%2Cj%7D%20&plus;%20%5Ctext%7Bdt%7D%5Ccdot%20c%5E2%20%5CDelta%20u%5C%5Cu%5E%7Bn&plus;1%7D_%7Bi%2Cj%7D%20%26%3D%20u%5En_%7Bi%2Cj%7D%20&plus;%20%5Ctext%7Bdt%7D%5Ccdot%20v%5E%7Bn&plus;1%7D_%7Bi%2Cj%7D%5Cend%7Bcases%7D)
+
 The semi-implicit-ness can be seen in the index of `v` in the second line
 
 Finnaly: we will get rid of all units by assuming `dx` and `dt` equal to 1
