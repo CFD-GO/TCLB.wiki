@@ -14,7 +14,8 @@ git clone https://github.com/llaniewski/TCLB-PL-GRID.git p
 module load apps/r
 module load apps/cuda
 module load tools/openmpi
-module load tools/java8
+
+module load tools/java8 # (adjoint) for tapenade 3.10 nad higher
 ```
 ### Installing prerequisits
 ```bash
