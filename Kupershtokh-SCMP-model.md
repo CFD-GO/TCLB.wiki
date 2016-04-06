@@ -35,11 +35,21 @@ physical parameters:
                         Density-zwall="3.2600529440452366"
 			Temperature="0.56"
 			FAcc="1"
-			Magic="0.008" <!-- PARAMETER K-->
-			MagicA="-0.152" <!-- PARAMETER A-->
-			MagicF="-0.6666666666666" <!-- PARAMETER a-->
+/>
+```
+parameter: k, A and a
+```xml
+<Params
+			Magic="0.008" 
+			MagicA="-0.152" 
+			MagicF="-0.6666666666666" 
 			GravitationY="0.0000002"
 			GravitationX="0.0"
+/>
+```
+parameter: s_i = 1 - omega_i
+```xml
+<Params
                         S0="0"
                         S1="0"
                         S2="0"
