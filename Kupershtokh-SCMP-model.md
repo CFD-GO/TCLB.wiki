@@ -40,6 +40,16 @@ physical parameters:
 			MagicF="-0.6666666666666" <!-- PARAMETER a-->
 			GravitationY="0.0000002"
 			GravitationX="0.0"
+                        S0="0"
+                        S1="0"
+                        S2="0"
+                        S3="0"
+                        S4="0"
+                        S5="0"
+                        S6="0"
+                        S7="0"
+                        S8="0"
+
 		/>
 	</Model>
 
