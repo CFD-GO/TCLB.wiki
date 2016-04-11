@@ -1,10 +1,16 @@
-[[Model description]]:
+[[General Models description]]:
 - [[Fields]], [[Densities|Fields#Densities]]
 - [[Settings]]
 - [[Quantities]]
 - [[Globals]]
 - [[Actions]], [[Stages|Actions#Stages]]
 - [[Dynamics.R|Model description#Dynamics.R]], [[Dynamics.c|Model description#Dynamics.c]]
+
+[[Models & tutorials]]
+- [[Tutorial   FD Wave equation]]
+- [[Kupershtokh SCMP model]]
+
+
 
 [[Configuration|Case file]]
 - [[Geometry]]
