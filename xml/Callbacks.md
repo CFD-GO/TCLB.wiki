@@ -64,3 +64,16 @@ Allows to stop the computatation if a change of some Global is small for a longe
 | `Iterations=` |  | Value with unit (int) |
 | `Unknown=` | Limit on change of a specific Global | Numeric (float) |
 | `Times=` | Numer of times the change have to be below the limit to stop the computation. | Numeric (int) |
+##  Sample 
+
+```xml
+<Sample Iterations="1000" what="U,P" ><Point dx="10" dy="20"/></Sample>
+```
+
+Effecient sampling of quantities on each iteration, without need for VTK 
+
+| Attribute | Comment | Value |
+| --- | --- | --- |
+| `Iterations=` |  | Value with unit (int) |
+| `Iterations=` | Iteration period after which the sampled data will be written to a file | Numeric (int) |
+| `what=` | List of Quantities to be sampled. By default all are sampled. | Comma separated list of elements from: |
