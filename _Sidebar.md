@@ -19,6 +19,7 @@
 - [[Solve|Action#Solve]]
 - [[Adjoint|Action#Adjoint]]
 - [[Optimize|Action#Optimize]]
+- [[Python Integration]]
 
 Other:
 - [[List of models|Models]]
