@@ -10,7 +10,7 @@
 - [[Tutorial   FD Wave equation]]
 - [[Kupershtokh SCMP model]]
 - [[Tutorial: D2Q9 Single Relaxation Time]]
-
+- [[Tutorial: Python Integration]]
 
 [[Configuration|Case file]]
 - [[Geometry]]
