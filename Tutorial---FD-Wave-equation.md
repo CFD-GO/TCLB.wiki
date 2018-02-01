@@ -91,7 +91,7 @@ CudaDeviceFunction real_t getU() {
 ```
 
 ## Running a case
-Now we can run a case (let's call it `example.xml`):
+Now we can define a case (let's call it `case_wave.xml`):
 ```xml
 <?xml version="1.0"?>
 <CLBConfig output="output/">
@@ -104,6 +104,8 @@ Now we can run a case (let's call it `example.xml`):
 </CLBConfig>
 ```
 This case will create a mesh of 128x128 nodes, initialize it and run 1000 iterations. It will also save VTK output every 10 iterations.
+
+Compile the code `make wave`, then run the case `./CLB/wave/main path_to/case_wave.xml`
 
 The results are not so impressive now, because basically, not only nothing is happening in a node, but also it is initialized with 0.
 
