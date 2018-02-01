@@ -23,10 +23,10 @@ Finnaly: we will get rid of all units by assuming `dx` and `dt` equal to 1
 
 # Implementation
 ## Creating a model
-Every model in TCLB is defined by a subdirectory of `src`. Let us now create a new one:
+Every model in TCLB is defined by a subdirectory of `models`. Let us now create a new one:
 ```bash
-mkdir src/wave
-touch src/wave/conf.mk
+mkdir models/wave
+touch models/wave/conf.mk
 ```
 The `conf.mk` file stores some additional settings for a model, but it also tells TCLB that this directory is in fact a model.
 
