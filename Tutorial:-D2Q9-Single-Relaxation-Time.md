@@ -41,15 +41,15 @@ As per the [FD wave equation tutorial](https://github.com/CFD-GO/TCLB/wiki/Tutor
 
 To start off the model, we look to add the nine distribution functions for the nine discrete velocities. This is implemented in the _Dynamics.R_ file, but instead of adding each as its own field we look to stream the functions in the process of calling them at each node. To do this we instead add them as [Densities](https://github.com/CFD-GO/TCLB/wiki/Fields#Densities):
 ```R
-AddDensity(name="f[0]"), dx=0, dy=0)
-AddDensity(name="f[1]"), dx=1, dy=0)
-AddDensity(name="f[2]"), dx=0, dy=1)
-AddDensity(name="f[3]"), dx=-1, dy=0)
-AddDensity(name="f[4]"), dx=0, dy=-1)
-AddDensity(name="f[5]"), dx=1, dy=1)
-AddDensity(name="f[6]"), dx=-1, dy=1)
-AddDensity(name="f[7]"), dx=-1, dy=-1)
-AddDensity(name="f[8]"), dx=1, dy=-1)
+AddDensity(name="f[0]", dx=0, dy=0)
+AddDensity(name="f[1]", dx=1, dy=0)
+AddDensity(name="f[2]", dx=0, dy=1)
+AddDensity(name="f[3]", dx=-1, dy=0)
+AddDensity(name="f[4]", dx=0, dy=-1)
+AddDensity(name="f[5]", dx=1, dy=1)
+AddDensity(name="f[6]", dx=-1, dy=1)
+AddDensity(name="f[7]", dx=-1, dy=-1)
+AddDensity(name="f[8]", dx=1, dy=-1)
 ```
 Here it can be noted that the dx and dy coordinates correspond with the **c** matrix previously given. At this stage, it helps to assess what other values we will need to define to initialise and run the LBM. To start off the method, a fluid density and initial velocities need to be given, then to perform the collision operation the relaxation time needs to be defined as well as the magnitude of the applied body force. Additionally, from this simulation we want to be able to interrogate the macroscopic fluid velocity and density (so these must be added as [Quantities](https://github.com/CFD-GO/TCLB/wiki/Quantities) for output)  For this, we define in _Dynamics.R_:
 ```R
